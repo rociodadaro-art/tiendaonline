@@ -17,7 +17,7 @@ const clearCartBtn = document.getElementById('clear-cart');
 const loginBtn = document.querySelector('.login-btn');
 
 // Inicializar la aplicación
-document.addEventListener('DOMContentLoaded', async function(){
+document.addEventListener('DOMContentLoaded', async function () {
     await cargarProductos();
     mostrarProductos();
     actualizarCarrito();
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async function(){
         clearCartBtn.addEventListener('click', mostrarModalVaciarCarrito);
         loginBtn.addEventListener('click', mostrarModalLogin);
     }
-    
+
     // TODO: Agregar event listeners para los botones
     // PISTA: checkoutBtn necesita un evento 'click' que llame a una función para procesar el pago
     // PISTA: clearCartBtn necesita un evento 'click' que llame a mostrarModalVaciarCarrito()
@@ -60,11 +60,11 @@ async function cargarProductos() {
 // Función para mostrar los productos en la página
 function mostrarProductos() {
     productosContainer.innerHTML = '';
-    
+
     productos.forEach(producto => {
         const productoCard = document.createElement('div');
         productoCard.className = 'product-card';
-        
+
         productoCard.innerHTML = `
             <div class="product-image">${crearImagenProducto(producto)}</div>
             <div class="product-info">
@@ -76,19 +76,19 @@ function mostrarProductos() {
                 </button>
             </div>
         `;
-        
+
         productosContainer.appendChild(productoCard);
     });
 }
 
 // TODO: Función para agregar un producto al carrito
 function agregarAlCarrito(productoId) {
-    let Productos = productos.find(p=> p.id === productoId);
+    let Productos = productos.find(p => p.id === productoId);
     let carritoItem = carrito.find(item => item.id === productoId);
-    if(carritoItem){
+    if (carritoItem) {
         carritoItem.cantidad++;
-    }else{
-        carrito.push({...Productos, cantidad: 1});
+    } else {
+        carrito.push({ ...Productos, cantidad: 1 });
     }
     actualizarCarrito();
     mostrarMensaje('se agrego al carrito');
@@ -104,34 +104,34 @@ function actualizarCarrito() {
 
     let totalItems = carrito.reduce((total, item) => total + item.cantidad, 0);
     cartCount.textContent = totalItems;
-    
+
 
     // TODO: Actualizar contador del carrito en el header
     // PISTA: Calcula el total de items sumando todas las cantidades
     // PISTA: Actualiza el textContent del elemento cartCount
-    
+
     // TODO: Actualizar el total del precio
     actualizarTotal();
-    
+
     // Limpiar contenido anterior
     cartItems.innerHTML = '';
-    
+
 
     // TODO: Mostrar mensaje de carrito vacío o los productos
     // PISTA: Si carrito.length === 0, mostrar emptyCart y ocultar cartContainer
     // PISTA: Si hay productos, hacer lo contrario
-    
+
     if (carrito.length === 0) {
-    cartContainer.style.display = 'none';
-    emptyCart.style.display = 'block';    
-    
+        cartContainer.style.display = 'none';
+        emptyCart.style.display = 'block';
+
         // TODO: Implementar lógica para carrito vacío
         return;
-      
+
     }
     cartContainer.style.display = 'block';
     emptyCart.style.display = 'none';
-    
+
     // TODO: Mostrar items del carrito
     // PISTA: Recorre el array carrito con forEach
     // PISTA: Para cada item, crea un div con clase 'cart-item'
@@ -140,7 +140,7 @@ function actualizarCarrito() {
     carrito.forEach(item => {
         const cartItem = document.createElement('div');
         cartItem.className = 'cart-item';
-        
+
         cartItem.innerHTML = `
             <div class="cart-item-header">
                 <div class="cart-item-image">${crearImagenCarrito(item)}</div>
@@ -160,7 +160,7 @@ function actualizarCarrito() {
                 Total: $${(item.precio * item.cantidad).toFixed(2)}
             </div>
         `;
-        
+
         cartItems.appendChild(cartItem);
     });
 }
@@ -169,11 +169,11 @@ function actualizarCarrito() {
 function cambiarCantidad(productoId, cambio) {
 
     let item = carrito.find(i => i.id === productoId);
-    if(item){
+    if (item) {
         item.cantidad += cambio;
-        if(item.cantidad <= 0){
+        if (item.cantidad <= 0) {
             eliminarDelCarrito(productoId);
-        }else{
+        } else {
             actualizarCarrito();
         }
     }
@@ -187,17 +187,17 @@ function cambiarCantidad(productoId, cambio) {
 // TODO: Función para actualizar cantidad directamente desde el input
 function actualizarCantidad(productoId, nuevaCantidad) {
 
-    nuevaCantidad=parseInt(nuevaCantidad);
-    let item =carrito.find(i => i.id === productoId);
-    if(item){
+    nuevaCantidad = parseInt(nuevaCantidad);
+    let item = carrito.find(i => i.id === productoId);
+    if (item) {
         item.cantidad = nuevaCantidad;
-        if(item.cantidad <= 0){ 
-        }eliminarDelCarrito(productoId);
+        if (item.cantidad <= 0) {
+        } eliminarDelCarrito(productoId);
         actualizarCarrito();
     }
 
 
-    
+
 
     // PISTA: Convierte nuevaCantidad a entero con parseInt()
     // PISTA: Busca el item y actualiza su cantidad
@@ -224,7 +224,7 @@ function actualizarTotal() {
     // PISTA: Usa reduce() para sumar todos los subtotales
     // PISTA: Actualiza el textContent de totalAmount con el resultado
     // Reemplaza esto con tu cálculo const total =0
-   const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+    const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
     totalAmount.textContent = total.toFixed(2);
 
 
@@ -233,7 +233,7 @@ function actualizarTotal() {
 // TODO: Función para proceder al pago (básica)
 function procederPago() {
 
-    if(carrito.length === 0){
+    if (carrito.length === 0) {
         mostrarMensaje('El carrito está vacío');
         return;
     } mostrarModal({
@@ -262,7 +262,7 @@ function vaciarCarrito() {
     carrito = [];
     actualizarCarrito();
     mostrarMensaje('El carrito ha sido vaciado');
-    
+
     // PISTA: Asigna un array vacío a la variable carrito
     // PISTA: Llama a actualizarCarrito() para refrescar la vista
 }
@@ -325,46 +325,56 @@ function mostrarModal({ icono, titulo, mensaje, textoConfirmar, textoCancel, onC
     // Crear overlay
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
-    
+
     // Crear modal
     const modal = document.createElement('div');
     modal.className = 'modal';
-    
+
     // Preparar botones
-    const botones = textoCancel ? 
+    const botones = textoCancel ?
+
         `<button class="modal-btn modal-btn-cancel">${textoCancel}</button>
          <button class="modal-btn modal-btn-confirm">${textoConfirmar}</button>` :
         `<button class="modal-btn modal-btn-confirm" style="flex: none; margin: 0 auto;">${textoConfirmar}</button>`;
-    
+
     modal.innerHTML = `
         <div class="modal-header">
             <div class="modal-icon">${icono}</div>
             <h3>${titulo}</h3>
             <p style="white-space: pre-line;">${mensaje}</p>
         </div>
-        <div class="modal-actions">
-            ${botones}
+                
+            
+
+        <div class="modal-actions"> 
+               
+           ${botones}
         </div>
+        
     `;
-    
+
+
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
-    
+
     // Event listeners
     const btnCancel = modal.querySelector('.modal-btn-cancel');
     const btnConfirm = modal.querySelector('.modal-btn-confirm');
-    
+
     if (btnCancel) {
         btnCancel.addEventListener('click', () => {
             cerrarModal(overlay);
         });
     }
-    
+
     btnConfirm.addEventListener('click', () => {
         if (onConfirmar) onConfirmar();
+
+
+
         cerrarModal(overlay);
     });
-    
+
     // Cerrar al hacer click en el overlay (solo si no es modal de información)
     if (textoCancel) {
         overlay.addEventListener('click', (e) => {
@@ -373,7 +383,7 @@ function mostrarModal({ icono, titulo, mensaje, textoConfirmar, textoCancel, onC
             }
         });
     }
-    
+
     // Cerrar con Escape
     const handleEscape = (e) => {
         if (e.key === 'Escape') {
@@ -412,7 +422,7 @@ function mostrarMensaje(mensaje) {
         font-weight: bold;
         animation: slideIn 0.3s ease;
     `;
-    
+
     // Agregar animación CSS
     if (!document.querySelector('#message-styles')) {
         const style = document.createElement('style');
@@ -431,9 +441,9 @@ function mostrarMensaje(mensaje) {
         `;
         document.head.appendChild(style);
     }
-    
+
     document.body.appendChild(mensajeDiv);
-    
+
     // Eliminar mensaje después de 3 segundos
     setTimeout(() => {
         if (mensajeDiv.parentNode) {
@@ -448,7 +458,7 @@ function mostrarModalVaciarCarrito() {
         mostrarMensaje('El carrito ya está vacío');
         return;
     }
-    
+
     mostrarModal({
         icono: '🗑️',
         titulo: '¿Vaciar carrito?',
@@ -459,14 +469,41 @@ function mostrarModalVaciarCarrito() {
     });
 }
 
+
+
 // Función para mostrar modal de login (placeholder)
 function mostrarModalLogin() {
     mostrarModal({
         icono: '👤',
         titulo: 'Iniciar Sesión',
-        mensaje: 'Funcionalidad de login en desarrollo.\n\nPronto podrás:\n• Guardar tu carrito\n• Ver historial de compras\n• Gestionar tus datos\n• Recibir ofertas exclusivas',
+        mensaje: `
+            <form id="formulario">
+                <input type="text" placeholder="Ingrese su gmail" id="gmail" class="modal-input">
+                <input type="password" placeholder="Ingrese su contraseña" id="password" class="modal-input">
+            </form>
+        `,
         textoConfirmar: 'Entendido',
         textoCancel: '',
-        onConfirmar: null
+        onConfirmar: () => {
+            const form = document.getElementById('formulario');
+            const email = form[0].value;
+            const password = form[1].value;
+            login({ email, password });
+        }
     });
+
 }
+
+
+const url = 'https://xp8qpg8w-3000.brs.devtunnels.ms/auth/login'
+async function login(
+    data = { email, password }) {
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+    return response.json();
+}
+
+
