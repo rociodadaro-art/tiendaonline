@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 // Función para cargar productos desde JSON
 async function cargarProductos() {
     try {
-        const response = await fetch('./productos.json');
+        const response = await fetch('https://xp8qpg8w-3000.brs.devtunnels.ms/products');
         productos = await response.json();
     } catch (error) {
         console.error('Error cargando productos:', error);
@@ -60,18 +60,18 @@ async function cargarProductos() {
 // Función para mostrar los productos en la página
 function mostrarProductos() {
     productosContainer.innerHTML = '';
-
-    productos.forEach(producto => {
+    
+    productos.products.forEach(products => {
         const productoCard = document.createElement('div');
         productoCard.className = 'product-card';
 
         productoCard.innerHTML = `
-            <div class="product-image">${crearImagenProducto(producto)}</div>
+            <div class="product-image">${crearImagenProducto(products)}</div>
             <div class="product-info">
-                <h3 class="product-name">${producto.nombre}</h3>
-                <p class="product-description">${producto.descripcion}</p>
-                <div class="product-price">$${producto.precio.toFixed(2)}</div>
-                <button class="add-to-cart-btn" onclick="agregarAlCarrito(${producto.id})">
+                <h3 class="product-name">${products.name}</h3>
+                <p class="product-description">${products.description}</p>
+                <div class="product-price">$${products.price.toFixed(2)}</div>
+                <button class="add-to-cart-btn" onclick="agregarAlCarrito(${products.id})">
                     Agregar al Carrito
                 </button>
             </div>
@@ -83,12 +83,12 @@ function mostrarProductos() {
 
 // TODO: Función para agregar un producto al carrito
 function agregarAlCarrito(productoId) {
-    let Productos = productos.find(p => p.id === productoId);
+    let  pro = productos.products.find(p => p.id === productoId);
     let carritoItem = carrito.find(item => item.id === productoId);
     if (carritoItem) {
         carritoItem.cantidad++;
     } else {
-        carrito.push({ ...Productos, cantidad: 1 });
+        carrito.push({ ...pro, cantidad: 1 });
     }
     actualizarCarrito();
     mostrarMensaje('se agrego al carrito');
@@ -145,8 +145,8 @@ function actualizarCarrito() {
             <div class="cart-item-header">
                 <div class="cart-item-image">${crearImagenCarrito(item)}</div>
                 <div class="cart-item-info">
-                    <h4>${item.nombre}</h4>
-                    <div class="cart-item-price">$${item.precio.toFixed(2)}</div>
+                    <h4>${item.name}</h4>
+                    <div class="cart-item-price">$${item.price.toFixed(2)}</div>
                 </div>
             </div>
             <div class="quantity-controls">
@@ -157,7 +157,7 @@ function actualizarCarrito() {
                 <button class="remove-btn" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
             </div>
             <div class="item-total">
-                Total: $${(item.precio * item.cantidad).toFixed(2)}
+                Total: $${(item.price * item.cantidad).toFixed(2)}
             </div>
         `;
 
@@ -224,7 +224,7 @@ function actualizarTotal() {
     // PISTA: Usa reduce() para sumar todos los subtotales
     // PISTA: Actualiza el textContent de totalAmount con el resultado
     // Reemplaza esto con tu cálculo const total =0
-    const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+    const total = carrito.reduce((sum, item) => sum + item.price * item.cantidad, 0);
     totalAmount.textContent = total.toFixed(2);
 
 
@@ -239,7 +239,7 @@ function procederPago() {
     } mostrarModal({
         icono: '💳',
         titulo: 'Confirmar compra',
-        mensaje: `El total de su compra es $${carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0).toFixed(2)}.\n¿Desea proceder al pago?`,
+        mensaje: `El total de su compra es $${carrito.reduce((sum, item) => sum + item.price * item.cantidad, 0).toFixed(2)}.\n¿Desea proceder al pago?`,
         textoConfirmar: 'Sí, pagar',
         textoCancel: 'Cancelar',
         onConfirmar: () => {
@@ -483,13 +483,15 @@ function mostrarModalLogin() {
             </form>
         `,
         textoConfirmar: 'Entendido',
-        textoCancel: '',
+        textoCancel: 'CANCELAR',
         onConfirmar: () => {
             const form = document.getElementById('formulario');
             const email = form[0].value;
             const password = form[1].value;
             login({ email, password });
+             mostrarMensaje('se inicio sesion correctamente');
         }
+       
     });
 
 }
@@ -503,7 +505,7 @@ async function login(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
     });
-    return response.json();
+    const info = await response.json();
+    localStorage.setItem('usuario', JSON.stringify(info.token));
 }
-
 
